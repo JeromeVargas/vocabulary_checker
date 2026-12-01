@@ -10,7 +10,7 @@
     "lint": "oxlint . --report-unused-disable-directives --max-warnings 0",
     "test_setup": "npm run build && vite preview",
     "test": "npx playwright test",
-    "clean": "rm -rf dist/ playwright-report/ test-results/"
+    "clear": "rm -rf dist/ playwright-report/ test-results/"
   },
   "dependencies": {
     "@tailwindcss/vite": "4.3.5",
