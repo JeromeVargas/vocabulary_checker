@@ -1,2 +1,4 @@
 allowBuilds:
   '@swc/core': true
+minimumReleaseAgeExclude:
+  - tailwind-merge@3.7.2

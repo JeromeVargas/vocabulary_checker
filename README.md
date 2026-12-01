@@ -127,12 +127,12 @@ Sub-folders must also be in kebab-case (e.g. `articles`, `verb-to-be`) and must 
 
 - **Vite**:
 
-| Script    | Command                         | Description                                |
-| --------- | ------------------------------- | ------------------------------------------ |
-| `dev`     | `vite`                          | Starts the development server              |
-| `build`   | `tsc && vite build`             | Type-checks and builds for production      |
-| `preview` | `vite preview`                  | Previews the production build locally      |
-| `setup`   | `npm run build && vite preview` | Builds then immediately serves the preview |
+| Script       | Command                         | Description                                |
+| ------------ | ------------------------------- | ------------------------------------------ |
+| `dev`        | `vite`                          | Starts the development server              |
+| `build`      | `tsc && vite build`             | Type-checks and builds for production      |
+| `preview`    | `vite preview`                  | Previews the production build locally      |
+| `test_setup` | `npm run build && vite preview` | Builds then immediately serves the preview |
 
 - **Playwright**:
 
@@ -142,10 +142,10 @@ Sub-folders must also be in kebab-case (e.g. `articles`, `verb-to-be`) and must 
 
 - **Utilities**:
 
-| Script  | Command                                                                     | Description                             |
-| ------- | --------------------------------------------------------------------------- | --------------------------------------- |
-| `lint`  | `eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0` | Lints all TypeScript/TSX files          |
-| `clean` | `rm -rf dist/ playwright-report/ test-results/`                             | Removes build artifacts and test output |
+| Script  | Command                                                        | Description                                          |
+| ------- | -------------------------------------------------------------- | ---------------------------------------------------- |
+| `lint`  | `oxlint . --report-unused-disable-directives --max-warnings 0` | Lints the project with Oxlint (see `.oxlintrc.json`) |
+| `clean` | `rm -rf dist/ playwright-report/ test-results/`                | Removes build artifacts and test output              |
 
 <br/>
 
