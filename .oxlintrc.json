@@ -1,0 +1,162 @@
+{
+  // Port of the old eslint.config.js, rule for rule. That config applied to
+  // every .ts/.tsx file:
+  // - @eslint/js recommended, with no-undef turned off.
+  // - typescript-eslint `configs.recommended.rules`. That is the eslintrc
+  //   preset, and spreading `.rules` skipped its `extends`, so the
+  //   eslint-recommended overrides (no-var, prefer-const, prefer-rest-params,
+  //   prefer-spread, and turning off core rules the compiler covers) never
+  //   applied. They are left the same way here.
+  // - react-hooks recommended and react-refresh/only-export-components.
+  // - @typescript-eslint/no-unused-vars off. tsconfig's noUnusedLocals and
+  //   noUnusedParameters report unused code, but only in src/: nothing
+  //   checks tests/ or the Vite and Playwright configs for it.
+  // "correctness": "off" keeps Oxlint to exactly the rules listed here.
+  //
+  // Not ported, because Oxlint has no such rule:
+  // - no-dupe-args, no-octal: both are syntax errors in ES modules, which the
+  //   parser already rejects.
+  // - react-hooks/config, react-hooks/gating: React Compiler settings; the
+  //   compiler is not used.
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "react"],
+  "categories": {
+    "correctness": "off"
+  },
+  "options": {
+    // ESLint's default; flags stale disable comments. The lint script's
+    // --max-warnings 0 makes them fail the run, as they did with ESLint.
+    "reportUnusedDisableDirectives": "warn"
+  },
+  "env": {
+    "builtin": true
+  },
+  "ignorePatterns": ["dist/**"],
+  "rules": {
+    // @eslint/js recommended
+    "constructor-super": "error",
+    "for-direction": "error",
+    "getter-return": "error",
+    "no-async-promise-executor": "error",
+    "no-case-declarations": "error",
+    "no-class-assign": "error",
+    "no-compare-neg-zero": "error",
+    "no-cond-assign": "error",
+    "no-const-assign": "error",
+    "no-constant-binary-expression": "error",
+    "no-constant-condition": "error",
+    "no-control-regex": "error",
+    "no-debugger": "error",
+    "no-delete-var": "error",
+    "no-dupe-class-members": "error",
+    "no-dupe-else-if": "error",
+    "no-dupe-keys": "error",
+    "no-duplicate-case": "error",
+    "no-empty": "error",
+    "no-empty-character-class": "error",
+    "no-empty-pattern": "error",
+    "no-empty-static-block": "error",
+    "no-ex-assign": "error",
+    "no-extra-boolean-cast": "error",
+    "no-fallthrough": "error",
+    "no-func-assign": "error",
+    "no-global-assign": "error",
+    "no-import-assign": "error",
+    "no-invalid-regexp": "error",
+    "no-irregular-whitespace": "error",
+    "no-loss-of-precision": "error",
+    "no-misleading-character-class": "error",
+    "no-new-native-nonconstructor": "error",
+    "no-nonoctal-decimal-escape": "error",
+    "no-obj-calls": "error",
+    "no-prototype-builtins": "error",
+    "no-redeclare": "error",
+    "no-regex-spaces": "error",
+    "no-self-assign": "error",
+    "no-setter-return": "error",
+    "no-shadow-restricted-names": "error",
+    "no-sparse-arrays": "error",
+    "no-this-before-super": "error",
+    "no-unassigned-vars": "error",
+    "no-unexpected-multiline": "error",
+    "no-unreachable": "error",
+    "no-unsafe-finally": "error",
+    "no-unsafe-negation": "error",
+    "no-unsafe-optional-chaining": "error",
+    "no-unused-labels": "error",
+    "no-unused-private-class-members": "error",
+    "no-useless-assignment": "error",
+    "no-useless-backreference": "error",
+    "no-useless-catch": "error",
+    "no-useless-escape": "error",
+    "no-with": "error",
+    "preserve-caught-error": "error",
+    "require-yield": "error",
+    "use-isnan": "error",
+    "valid-typeof": "error",
+
+    // typescript-eslint recommended. no-array-constructor and
+    // no-unused-expressions stand in for the @typescript-eslint versions,
+    // which replaced the core rules.
+    "no-array-constructor": "error",
+    "no-unused-expressions": "error",
+    "typescript/ban-ts-comment": "error",
+    "typescript/no-duplicate-enum-values": "error",
+    "typescript/no-empty-object-type": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-extra-non-null-assertion": "error",
+    "typescript/no-misused-new": "error",
+    "typescript/no-namespace": "error",
+    "typescript/no-non-null-asserted-optional-chain": "error",
+    "typescript/no-require-imports": "error",
+    "typescript/no-this-alias": "error",
+    "typescript/no-unnecessary-type-constraint": "error",
+    "typescript/no-unsafe-declaration-merging": "error",
+    "typescript/no-unsafe-function-type": "error",
+    "typescript/no-wrapper-object-types": "error",
+    "typescript/prefer-as-const": "error",
+    "typescript/prefer-namespace-keyword": "error",
+    "typescript/triple-slash-reference": "error"
+  },
+  "overrides": [
+    {
+      // React app. ESLint ran the React rules on every file, but only src/
+      // has React code, and the hooks rules would misread Playwright's `use`
+      // fixture callback in tests/.
+      "files": ["src/**"],
+      "env": {
+        "browser": true
+      },
+      "rules": {
+        // react-hooks recommended
+        "react/rules-of-hooks": "error",
+        "react/exhaustive-deps": "warn",
+        "react/static-components": "error",
+        "react/use-memo": "error",
+        "react/preserve-manual-memoization": "error",
+        "react/incompatible-library": "warn",
+        "react/immutability": "error",
+        "react/globals": "error",
+        "react/refs": "error",
+        "react/set-state-in-effect": "error",
+        "react/error-boundaries": "error",
+        "react/purity": "error",
+        "react/set-state-in-render": "error",
+        "react/unsupported-syntax": "warn",
+
+        // react-refresh
+        "react/only-export-components": [
+          "warn",
+          { "allowConstantExport": true }
+        ]
+      }
+    },
+    {
+      // Vite and Playwright configs and the Playwright tests run on Node.
+      "files": ["vite.config.ts", "playwright.config.ts", "tests/**"],
+      "env": {
+        "node": true
+      }
+    }
+  ]
+}
