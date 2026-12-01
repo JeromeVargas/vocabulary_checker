@@ -23,9 +23,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# app created directories
 /test-results/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
-
-.claude
